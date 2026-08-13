@@ -97,8 +97,18 @@ Puedes usar una pila auxiliar.
 */
 
 void copia_pila(Stack* P1, Stack* P2) {
-}
-
+   Stack* pilaAux = create_stack();
+   while(top(P1) != NULL){
+      void* dato = top(P1); 
+      push(pilaAux, dato);
+      pop(P1);
+   }
+   while(top(pilaAux) != NULL){
+      void* dato = top(pilaAux);
+      push(P2, dato);
+      pop(pilaAux);
+   }
+}   
 /*
 Ejercicio 5.
 La función verifica si la cadena de entrada tiene sus 
