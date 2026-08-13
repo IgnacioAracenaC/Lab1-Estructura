@@ -120,6 +120,11 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 */
 
 int parentesisBalanceados(char *cadena) {
+   int i = 0;
+   while(cadena[i] != '\0'){
+      if(cadena[i] == '(' && cadena[i+1] == ')')return 1;
+      i++;
+   }
    return 0;
 }
 
