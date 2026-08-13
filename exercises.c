@@ -47,7 +47,7 @@ List* crea_lista() {
       int* dato =(int*)malloc(sizeof(int));
       if(dato == NULL) return L;
       *dato = i;
-      push_back(L,dato);
+      pushBack(L,dato);
    }
    return L;
 }

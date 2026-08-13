@@ -18,3 +18,14 @@ exercises.c:61:8: error: unused variable ‘suma’ [-Werror=unused-variable]
       |        ^~~~
 cc1: all warnings being treated as errors
 c5e6923
+Thu Aug 13 09:31:54 PM UTC 2026: 
+ exercises.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘sumaLista’:
+exercises.c:61:8: error: unused variable ‘suma’ [-Werror=unused-variable]
+   61 |    int suma = 0;
+      |        ^~~~
+cc1: all warnings being treated as errors
+c128dda
