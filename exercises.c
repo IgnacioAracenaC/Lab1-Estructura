@@ -105,9 +105,11 @@ void copia_pila(Stack* P1, Stack* P2) {
    }
    while(top(pilaAux) != NULL){
       void* dato = top(pilaAux);
+      push(P1,dato);
       push(P2, dato);
       pop(pilaAux);
    }
+   
    free(pilaAux);
 }   
 /*
