@@ -123,8 +123,8 @@ int parentesisBalanceados(char *cadena) {
    Stack* pila = create_stack();
    for(int i = 0; cadena[i] != '\0' ; i++){
       char actual = cadena[i];
-      if(actual == '(' || actual == '[' || actual == '{'){ //inicio 
-         push(pila, &cadena[i]);
+      if(actual == '(' || actual == '[' || actual == '{'){ 
+         push(pila, &cadena[i]); // ingreso de los char a la pila
       }
       else if(actual == '(' || actual == '[' || actual == '{'){
          if(top(pila) == NULL){
