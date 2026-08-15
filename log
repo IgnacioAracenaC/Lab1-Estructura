@@ -130,3 +130,30 @@ Sat Aug 15 06:42:00 PM UTC 2026:
  tests:  7|1
 total_score: 60/70
 049673c
+Sat Aug 15 10:35:00 PM UTC 2026: 
+ exercises.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘parentesisBalanceados’:
+exercises.c:135:36: error: comparison between pointer and integer [-Werror]
+  135 |          if((actual == ')' && tope == '(')||(actual == ']' && tope == '[')||
+      |                                    ^~
+exercises.c:135:68: error: comparison between pointer and integer [-Werror]
+  135 |          if((actual == ')' && tope == '(')||(actual == ']' && tope == '[')||
+      |                                                                    ^~
+exercises.c:136:36: error: comparison between pointer and integer [-Werror]
+  136 |             (actual == '}' && tope == '{')){
+      |                                    ^~
+exercises.c:147:8: error: ‘iguales’ undeclared (first use in this function)
+  147 |        iguales = 1;
+      |        ^~~~~~~
+exercises.c:147:8: note: each undeclared identifier is reported only once for each function it appears in
+exercises.c:145:8: error: unused variable ‘balanceado’ [-Werror=unused-variable]
+  145 |    int balanceado;
+      |        ^~~~~~~~~~
+exercises.c:153:1: error: control reaches end of non-void function [-Werror=return-type]
+  153 | }
+      | ^
+cc1: all warnings being treated as errors
+720a7dc

@@ -122,23 +122,33 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 int parentesisBalanceados(char *cadena) {
    Stack* pila = create_stack();
    for(int i = 0; cadena[i] != '\0' ; i++){
-      if(cadena[i] == '('){
+      char actual = cadena[i];
+      if(actual == '(' || actual == '[' || actual == '{'){ //inicio 
          push(pila, &cadena[i]);
       }
-      else if(cadena[i] == ')'){
+      else if(actual == '(' || actual == '[' || actual == '{'){
          if(top(pila) == NULL){
             free(pila);
             return 0;
          }
-         pop(pila);
+         char* tope =(char*)top(pila);
+         if((actual == ')' && tope == '(')||(actual == ']' && tope == '[')||
+            (actual == '}' && tope == '{')){
+            pop(pila);
+         }
+         else{
+            free(pila);
+            return 0;
+         }
       }
    }
    int balanceado;
    if (top(pila) == NULL) {
-       balanceado = 1; // Pila vacía: todos los '(' se cerraron correctamente[cite: 2]
+       iguales = 1; 
    } else {
-       balanceado = 0; // La pila aún tiene '(': faltaron cierres[cite: 2]
+       iguales = 0;
    }
-   return balanceado;
+   free(pila);
+   return iguales;
 }
 
