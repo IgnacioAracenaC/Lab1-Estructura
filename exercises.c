@@ -120,11 +120,25 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 */
 
 int parentesisBalanceados(char *cadena) {
-   int i = 0;
-   while(cadena[i] != '\0'){
-      if(cadena[i] == '(' && cadena[i+1] == ')')return 1;
-      i++;
+   Stack* pila = createStack();
+   for(int i = 0; cadena[i] != '\0' ; i++){
+      if(cadena[i] == '('){
+         push(pila, &cadena[i]);
+      }
+      else if(cadena[i] == ')'){
+         if(top(pila) == NULL){
+            free(pila);
+            return 0;
+         }
+         pop(pila);
+      }
    }
-   return 0;
+   int balanceado;
+   if (top(pila) == NULL) {
+       balanceado = 1; // Pila vacía: todos los '(' se cerraron correctamente[cite: 2]
+   } else {
+       balanceado = 0; // La pila aún tiene '(': faltaron cierres[cite: 2]
+   }
+   return balanceado;
 }
 

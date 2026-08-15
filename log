@@ -112,3 +112,15 @@ Thu Aug 13 11:46:23 PM UTC 2026:
  tests:  5|1
 total_score: 50/70
 df4926e
+Sat Aug 15 06:41:41 PM UTC 2026: 
+ exercises.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘parentesisBalanceados’:
+exercises.c:123:18: error: implicit declaration of function ‘createStack’; did you mean ‘create_stack’? [-Wimplicit-function-declaration]
+  123 |    Stack* pila = createStack();
+      |                  ^~~~~~~~~~~
+      |                  create_stack
+exercises.c:123:18: error: initialization of ‘Stack *’ {aka ‘List *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+7b336ee
