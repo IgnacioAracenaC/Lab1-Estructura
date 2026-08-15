@@ -131,7 +131,7 @@ int parentesisBalanceados(char *cadena) {
             free(pila);
             return 0;
          }
-         char* tope =(char*)top(pila);
+         char tope = *(char*)top(pila);
          if((actual == ')' && tope == '(')||(actual == ']' && tope == '[')||
             (actual == '}' && tope == '{')){
             pop(pila);
@@ -142,7 +142,7 @@ int parentesisBalanceados(char *cadena) {
          }
       }
    }
-   int balanceado;
+   int iguales;
    if (top(pila) == NULL) {
        iguales = 1; 
    } else {
